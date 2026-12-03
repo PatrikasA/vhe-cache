@@ -16,6 +16,8 @@ The cache stores the credit given to a learner utterance in a nursing simulation
 - Cosine threshold for candidates: 0.85 in eliciting and scripted phases, 0.88 in checklist phases (BGE-M3 embeddings).
 - Checker: `gpt-4.1-mini-2025-04-14`, temperature 0, 1.2 s limit. A timeout or an error counts as a refusal.
 - Admission judge: `gpt-4o-mini-2024-07-18`, temperature 0, threshold 0.7.
+- Generation: `gpt-4o-mini-2024-07-18`. Retrieval: top 3 chunks of 512 characters, overlap 50, minimum score 0.40.
+- GPTCache systems (plain and scoped similarity): GPTCache 0.1.44, BGE-M3 utterance keys as L2-normalized vectors, flat FAISS index (squared L2 distance), `max_distance` 4, thresholds 0.925 and 0.94 (cosine 0.85 and 0.88). Every completion is admitted.
 
 ## Example
 
